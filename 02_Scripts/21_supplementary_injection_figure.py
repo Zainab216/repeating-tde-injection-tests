@@ -116,6 +116,8 @@ ax0.set_ylabel("flux (\u00b5Jy)")
 ax0.set_xlabel("year")
 ax0.grid(axis="y", color=GRIDC, lw=0.6, zorder=0)
 ax0.legend(loc="upper left", fontsize=7.2)
+ylo, yhi = ax0.get_ylim()
+ax0.set_ylim(ylo, yhi + 0.3 * (yhi - ylo))  # headroom so that the legend sits above every data point
 
 titles = ["b) covered repeat, recovered by M3b", "c) covered but faint repeat, missed by M3b",
           "d) repeat that peaks after the last ATLAS night"]
