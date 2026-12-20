@@ -32,6 +32,8 @@ STEPS = [
     ("18_reviewer_checks.py", [], "step18_console.txt"),
     ("paper_numbers.py", [], "paper_numbers_console.txt"),
     ("06_paper_figures.py", [], "step6_figures_console.txt"),
+    ("19_supplementary_vetting_figure.py", [], "step19_console.txt"),
+    ("20_bayesian_blocks_check.py", [], "step20_console.txt"),
     ("05_candidates_figure.py", [], "step5_console.txt"),
 ]
 start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
