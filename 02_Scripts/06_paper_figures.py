@@ -27,7 +27,7 @@ LABEL = {"M1": "M1 threshold", "M2a": "M2a Bayesian Blocks", "M2b": "M2b Bayesia
 COLOR = dict(zip(ORDER, SLOT))
 MARK = dict(zip(ORDER, ["o", "s", "X", "P", "D", "^", "v"]))
 FAR_REF = 0.01
-plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK2, "axes.titlesize": 9, "legend.frameon": False,
                      "axes.spines.top": False, "axes.spines.right": False})
 
@@ -145,8 +145,7 @@ axes[0].set_ylabel("recovered (%)")
 axes[0].set_title("a) by brightness of the repeat flare", loc="left", color=INK)
 axes[1].set_title("b) by time after the main flare", loc="left", color=INK)
 axes[1].legend(loc="upper right", fontsize=7.2)
-fig.text(0.01, -0.04, "Thresholds give at most 0.01 false flares per TDE-year for every finder; only flares with at "
-         "least 3 nights of ATLAS data count; bars are 68% intervals.", fontsize=7, color=INK2)
+# no caption text on the figure (journal guide); the caption in the paper says this
 save(fig, "Fig03_recovery_vs_ratio_and_delay")
 
 # ------------------------------------------------------------------ Fig04 where the injected flares fall
@@ -257,8 +256,7 @@ lc_panel(axes[2], "AT2022dbl", "c) AT2022dbl", [(0, "main flare (2022)", "right"
                                                 (714, "second flare (2024)", "left", 0.93)])
 axes[2].set_xlabel("year")
 axes[1].legend(loc="upper left", fontsize=7.2)  # panel b has empty space there; in panel a it hid a label
-fig.text(0.01, -0.01, "ATLAS forced photometry in 20-day bins; dashed lines mark the main flare and the published "
-         "repeat flare found by our search.", fontsize=7, color=INK2)
+# no caption text on the figure (journal guide); the caption in the paper says this
 fig.tight_layout()
 save(fig, "Fig01_published_repeaters")
 

@@ -54,7 +54,7 @@ processed light curves and the result tables are archived on Zenodo (DOI to be a
 | `13_langis_comparison.py` | check against the TDECat multi-flare sample |
 | `14_ai_seed_test.py` | the two machine-learning finders retrained with 10 random seeds |
 | `15_flowchart_figure.py` | Figure 1 (flowchart) |
-| `16_completeness_models.py` | logistic regression and gradient-boosted tree models of the completeness (Table 6, Figure 8) |
+| `16_completeness_models.py` | logistic regression and gradient-boosted tree models of the completeness (Table 6, Figures 8 and 9) |
 | `17_combined_finders.py` | pairs of finders combined with OR and AND rules at equal false-alarm rate (Table 7, Table S2) |
 | `18_reviewer_checks.py` | referee-style checks: discrete thresholds, post-peak false flags, photon noise, versions |
 | `paper_numbers.py` | every number in the paper, computed from the result files |

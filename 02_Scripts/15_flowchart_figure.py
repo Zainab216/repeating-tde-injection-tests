@@ -1,5 +1,5 @@
 ﻿"""Figure 1 of the TDE paper: flowchart of the method. All numbers come from 04_Results/paper_numbers.json.
-Output: 04_Results/figures/Fig00_method_flowchart.png (300 dpi)."""
+Output: 04_Results/figures/Fig00_method_flowchart.png (300 dpi) and .pdf (vector, for the journal)."""
 import json
 from pathlib import Path
 
@@ -72,5 +72,7 @@ arrow(XM + WM / 2 + 0.006, yv, XR - WS / 2 - 0.006, yv)
 ax.plot([XR, XR], [yv - HS / 2 - 0.006, ys[-1]], color="0.25", lw=1.3)
 arrow(XR, ys[-1], XM + WM / 2 + 0.006, ys[-1])
 
-fig.savefig(OUT, dpi=300, bbox_inches="tight", pad_inches=0.05, facecolor="white")
-print("saved", OUT)
+plt.rcParams["pdf.fonttype"] = 42  # TrueType fonts embedded in the PDF
+for ext in ("png", "pdf"):
+    fig.savefig(OUT.with_suffix("." + ext), dpi=300, bbox_inches="tight", pad_inches=0.05, facecolor="white")
+print("saved", OUT, "and", OUT.with_suffix(".pdf"))

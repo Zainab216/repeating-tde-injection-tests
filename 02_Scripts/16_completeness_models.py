@@ -12,7 +12,8 @@ Both models are judged out of sample by 5-fold cross-validation in which all inj
 fold (area under the ROC curve, AUC, and Brier score). The importance of each property in the tree model is the drop
 in AUC when its values are permuted in the test folds.
 Output: 04_Results/completeness_models.json (read by paper_numbers.py with the prefix cm_),
-        04_Results/completeness_models.txt and 04_Results/figures/Fig07_completeness_models.png (and .pdf)"""
+        04_Results/completeness_models.txt, 04_Results/figures/Fig07_completeness_models.png and
+        Fig08_permutation_importance.png (and a .pdf of each)"""
 import csv
 import json
 import sys
@@ -199,11 +200,11 @@ J["auc_gain_max"] = round(max(J[f"auc_gb_{v}"] - J[f"auc_lr_{v}"] for v in METHO
 J["auc_gain_min"] = round(min(J[f"auc_gb_{v}"] - J[f"auc_lr_{v}"] for v in METHODS), 3)
 say(f"AUC trees minus logistic: {J['auc_gain_min']:+.3f} to {J['auc_gain_max']:+.3f} over the seven finders")
 
-# ---- figure: (a) observed and modelled recovery against R for M3b, (b) permutation importance
-plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": "#52514e", "axes.labelcolor": "#0b0b0b",
+# ---- figures, one graph per file as the journal asks: Fig07 observed and modelled recovery against R for M3b,
+#      Fig08 permutation importance in the tree model of M3b
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8.5, "axes.edgecolor": "#52514e", "axes.labelcolor": "#0b0b0b",
                      "xtick.color": "#52514e", "ytick.color": "#52514e", "legend.frameon": False,
                      "axes.spines.top": False, "axes.spines.right": False})
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.4), gridspec_kw={"width_ratios": [1.15, 1]})
 be = np.logspace(np.log10(0.03), np.log10(3), 9)
 mid = np.sqrt(be[:-1] * be[1:])
 obs, lo68, hi68, mlr, mgb = [], [], [], [], []
@@ -213,6 +214,7 @@ for a, c in zip(be[:-1], be[1:]):
     lo, hi = wilson(k, n)
     obs.append(k / n), lo68.append(lo), hi68.append(hi), mlr.append(p_lr[s].mean()), mgb.append(p_gb[s].mean())
 obs, lo68, hi68 = np.array(obs), np.array(lo68), np.array(hi68)
+fig, a1 = plt.subplots(figsize=(4.6, 3.4))
 a1.errorbar(mid, obs * 100, yerr=[(obs - lo68) * 100, (hi68 - obs) * 100], fmt="o", color="#0b0b0b", ms=4,
             capsize=2, label="injections (68% Wilson)")
 a1.plot(mid, np.array(mlr) * 100, "-", color="#2a78d6", lw=1.6, label="logistic regression")
@@ -224,17 +226,20 @@ a1.set_xlabel("Peak ratio R of the injected flare to the main flare")
 a1.set_ylabel("Recovered by M3b at FAR 0.01 (%)")
 a1.set_ylim(0, 100)
 a1.legend(loc="upper left", fontsize=7.5)
-a1.set_title("(a) Observed and modelled completeness", loc="left", fontsize=9)
-a2.barh(range(len(FEATS)), imp_mean[order][::-1], xerr=imp_sd[order][::-1], color="#1baf7a", capsize=2)
-a2.set_yticks(range(len(FEATS)))
-a2.set_yticklabels([NAMES[FEATS[j]] for j in order][::-1])
-a2.set_xlabel("Drop in AUC when the property is permuted")
-a2.set_title("(b) Importance in the tree model (M3b)", loc="left", fontsize=9)
 fig.tight_layout()
 for ext in ("png", "pdf"):
     fig.savefig(FIGDIR / f"Fig07_completeness_models.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
 plt.close(fig)
-say(f"saved {FIGDIR / 'Fig07_completeness_models.png'}")
+fig, a2 = plt.subplots(figsize=(4.4, 2.8))
+a2.barh(range(len(FEATS)), imp_mean[order][::-1], xerr=imp_sd[order][::-1], color="#1baf7a", capsize=2)
+a2.set_yticks(range(len(FEATS)))
+a2.set_yticklabels([NAMES[FEATS[j]] for j in order][::-1])
+a2.set_xlabel("Drop in AUC when the property is permuted")
+fig.tight_layout()
+for ext in ("png", "pdf"):
+    fig.savefig(FIGDIR / f"Fig08_permutation_importance.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+plt.close(fig)
+say(f"saved {FIGDIR / 'Fig07_completeness_models.png'} and {FIGDIR / 'Fig08_permutation_importance.png'}")
 J["fig_bin_obs_M3b"] = [round(float(o) * 100, 1) for o in obs]
 (RES / "completeness_models.json").write_text(json.dumps(J, indent=1), encoding="utf-8")
 (RES / "completeness_models.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
