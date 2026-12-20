@@ -1,9 +1,9 @@
-"""Step 19. Supplementary Fig. S1 (added 20 Dec 2026): ATLAS light curves of the flagged TDEs of Table 4 that have no
+"""Step 19. Supplementary Fig. S2 (added 20 Dec 2026; Fig. S1 until the injection examples of step 21 came first): ATLAS light curves of the flagged TDEs of Table 4 that have no
 figure in the paper (AT2020afhd, AT2024mvz, AT2018iih, AT2019qiz) and of AT2026dta (Section 4.6), so that the vetting
 described in the text can be checked by eye. 20-day bins of the c and o nights, the main peak (dashed) and the two
 changes of the ATLAS reference images (dotted, MJD 58417 and 58882). The y axis of AT2019qiz is cut so that the low
 excesses and dips can be seen; its main flare is off the scale.
-Output: 04_Results/figures/FigS1_vetting_light_curves.png and .pdf"""
+Output: 04_Results/figures/FigS2_vetting_light_curves.png and .pdf"""
 import csv
 from pathlib import Path
 
@@ -73,6 +73,6 @@ axes[-1].set_xlabel("year")
 axes[0].legend(loc="upper left", fontsize=7.2)
 fig.tight_layout()
 for ext in ("png", "pdf"):
-    fig.savefig(OUT / f"FigS1_vetting_light_curves.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(OUT / f"FigS2_vetting_light_curves.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
 plt.close(fig)
-print("saved", OUT / "FigS1_vetting_light_curves.png")
+print("saved", OUT / "FigS2_vetting_light_curves.png")
